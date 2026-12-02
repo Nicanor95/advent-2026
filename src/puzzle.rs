@@ -60,7 +60,7 @@ pub trait HasMenu : HasSolutions {
 						puzzle.url
 					),
 					"2" => println!(
-						"Input:\n{}\nSolution 1: {}\nSolution 2: {} Challenge URL: {}",
+						"Input:\n{}\nSolution 1: {}\nSolution 2: {}\n Challenge URL: {}",
 						puzzle.input,
 						self.solution_one(false),
 						self.solution_two(false),
