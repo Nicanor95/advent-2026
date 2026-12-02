@@ -29,7 +29,11 @@ impl HasSolutions for Dayone {
 			}; 
 		}
  
-		let mut sorted: Vec<(&&str, &i128)> = quantities.iter().collect();
+		let mut sorted: Vec<(&&str, &i128)> = quantities
+			.iter()
+			.filter(|&(key, _)| !key.is_empty()) //Filter the possible blank split at the end of the file
+			.collect();
+
 		sorted.sort_by_key(| &(_, amount) | amount);
 		sorted.reverse();
 		sorted.truncate(3);
@@ -39,7 +43,7 @@ impl HasSolutions for Dayone {
 			.map(|(key, _)| { // Ignoramos la cantidad, tomamos el codigo y lo pasamos a i128
 				match i128::from_str_radix(**key, 10) {
 					Ok(x) => x,
-					Err(_) => 0
+					Err(_) => 1
 				}
 			})
 			.collect();
