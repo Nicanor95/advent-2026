@@ -13,11 +13,8 @@ impl Dayone {
 			puzzle: Puzzle::new(url, sample_file_path, sample_solution, sample2_solution,input_file_path)
 		}
 	}
-}
 
-impl HasSolutions for Dayone {
-	// Implementar soluciones
-	fn solution_one(&self, do_sample: bool) -> i128 {
+	fn solve(&self, part_two: bool, do_sample: bool) -> i128 {
 		let input: &String = if do_sample { &self.puzzle.sample } else { &self.puzzle.input };
 		let input_split= input.split("\n").map(|x| x.trim()); // Iterator, input split and trimmed.
 		let mut quantities: HashMap<&str, i128> = HashMap::new();
@@ -35,7 +32,9 @@ impl HasSolutions for Dayone {
 			.collect();
 
 		sorted.sort_by_key(| &(_, amount) | amount);
-		sorted.reverse();
+		if !part_two {
+			sorted.reverse();
+		}
 		sorted.truncate(3);
 
 		let upper_three: Vec<i128> = sorted
@@ -50,38 +49,16 @@ impl HasSolutions for Dayone {
 		
 		return upper_three.iter().product();
 	}
+}
+
+impl HasSolutions for Dayone {
+	// Implementar soluciones
+	fn solution_one(&self, do_sample: bool) -> i128 {
+		return self.solve(false, do_sample);
+	}
 
 	fn solution_two(&self, do_sample: bool) -> i128 {
-		let input: &String = if do_sample { &self.puzzle.sample } else { &self.puzzle.input };
-		let input_split= input.split("\n").map(|x| x.trim()); // Iterator, input split and trimmed.
-		let mut quantities: HashMap<&str, i128> = HashMap::new();
-
-		for item in input_split {
-			match quantities.get(item) {
-				None => quantities.insert(item, 1),
-				Some(valor_original) => quantities.insert(item, *valor_original + 1)
-			}; 
-		}
- 
-		let mut sorted: Vec<(&&str, &i128)> = quantities
-			.iter()
-			.filter(|&(key, _)| !key.is_empty()) //Filter the possible blank split at the end of the file
-			.collect();
-
-		sorted.sort_by_key(| &(_, amount) | amount);
-		sorted.truncate(3); 
-
-		let upper_three: Vec<i128> = sorted
-			.iter()
-			.map(|(key, _)| { // Ignoramos la cantidad, tomamos el codigo y lo pasamos a i128
-				match i128::from_str_radix(**key, 10) {
-					Ok(x) => x,
-					Err(_) => 1
-				}
-			})
-			.collect();
-		
-		return upper_three.iter().product();
+		return self.solve(true, do_sample);
 	}
 }
 
