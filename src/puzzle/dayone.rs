@@ -8,9 +8,9 @@ pub struct Dayone {
 }
 
 impl Dayone {
-	pub fn new (url: impl Into<String>, sample_file_path: impl Into<String>, sample_solution: i128, input_file_path: impl Into<String>) -> Self {
+	pub fn new (url: impl Into<String>, sample_file_path: impl Into<String>, sample_solution: i128, sample2_solution: i128, input_file_path: impl Into<String>) -> Self {
 		Self {
-			puzzle: Puzzle::new(url, sample_file_path, sample_solution, input_file_path)
+			puzzle: Puzzle::new(url, sample_file_path, sample_solution, sample2_solution,input_file_path)
 		}
 	}
 }
