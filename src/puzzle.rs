@@ -1,4 +1,5 @@
 mod dayone;
+pub mod daytwo;
 
 use std::io::Write;
 
@@ -16,16 +17,10 @@ impl Puzzle {
 	pub fn new (url: impl Into<String>, sample_file_path: impl Into<String>, sample_solution: i128, sample2_solution: i128, input_file_path: impl Into<String>) -> Self {
 		Self {
 			url: url.into(),
-			sample: match std::fs::read_to_string(sample_file_path.into()) {
-				Ok(file_as_string) => file_as_string,
-				Err(_) => String::new()
-			},
+			sample: std::fs::read_to_string(sample_file_path.into()).unwrap_or_else(|_| String::new()),
 			sample_solution,
 			sample2_solution,
-			input: match std::fs::read_to_string(input_file_path.into()) {
-				Ok(file_as_string) => file_as_string,
-				Err(_) => String::new()
-			}
+			input: std::fs::read_to_string(input_file_path.into()).unwrap_or_else(|_| String::new())
 		}
 	}
 }

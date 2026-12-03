@@ -40,10 +40,7 @@ impl Dayone {
 		let upper_three: Vec<i128> = sorted
 			.iter()
 			.map(|(key, _)| { // Ignoramos la cantidad, tomamos el codigo y lo pasamos a i128
-				match i128::from_str_radix(**key, 10) {
-					Ok(x) => x,
-					Err(_) => 1
-				}
+				i128::from_str_radix(**key, 10).unwrap_or_else(|_| 1)
 			})
 			.collect();
 		
