@@ -1,9 +1,10 @@
-mod dayone;
+pub mod dayone;
 pub mod daytwo;
 
 use std::io::Write;
 
 pub use dayone::Dayone;
+pub use daytwo::Daytwo;
 
 pub struct Puzzle {
 	pub url : String,
