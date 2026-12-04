@@ -58,7 +58,7 @@ impl Daytwo {
             }
         }
 
-        return distance;
+        distance
     }
 }
 

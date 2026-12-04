@@ -44,18 +44,18 @@ impl Dayone {
 			})
 			.collect();
 		
-		return upper_three.iter().product();
+		upper_three.iter().product()
 	}
 }
 
 impl HasSolutions for Dayone {
 	// Implementar soluciones
 	fn solution_one(&self, do_sample: bool) -> i128 {
-		return self.solve(false, do_sample);
+		self.solve(false, do_sample)
 	}
 
 	fn solution_two(&self, do_sample: bool) -> i128 {
-		return self.solve(true, do_sample);
+		self.solve(true, do_sample)
 	}
 }
 
