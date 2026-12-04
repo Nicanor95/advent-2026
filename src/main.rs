@@ -9,7 +9,7 @@ fn main() {
     let mut input = String::with_capacity(10);
 
     let dayone: Dayone = Dayone::new( "https://adventofcode.com/2026/day/1", "./puzzles/1s.txt", 186276, 193050, "./puzzles/1.txt");
-    let daytwo: Daytwo = Daytwo::new("https://adventofcode.com/2026/day/2", "./puzzles/2s.txt", 11, 0, "./puzzles/2.txt");
+    let daytwo: Daytwo = Daytwo::new("https://adventofcode.com/2026/day/2", "./puzzles/2s.txt", 16, 25, "./puzzles/2.txt");
 
     loop {
         println!("== ADVENT OF CODE 2026 ==\n1) Day 1: Dusty Shed\n2) Day 2: Fulminating Farmland\n13) Exit\n=========================");

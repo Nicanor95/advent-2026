@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use super::{HasMenu, HasSolutions, Puzzle};
 
 pub struct Daytwo {
@@ -12,18 +13,30 @@ impl Daytwo {
             puzzle: Puzzle::new(url, sample_file_path, sample_solution, sample2_solution, input_file_path)
         }
     }
-}
 
-impl HasSolutions for Daytwo {
-    fn solution_one(&self, do_sample: bool) -> i128 {
+    fn solve (&self, do_sample: bool, part_two: bool) -> i128 {
         // We make input a vector of 8-bit unsigned ints, these are the chars in utf-8 encoding
-        let input: Vec<u8> = Vec::from(
+        let mut input: Vec<u8> = Vec::from(
             str::from_utf8(
                 (if do_sample { &self.puzzle.sample } else { &self.puzzle.input })
                     .as_ref()
             )
                 .unwrap_or_default()
         );
+
+        if part_two {
+            let distances: HashMap<u8, i128> = HashMap::from(
+                [
+                    (114, 0), //r
+                    (118, 1), //v
+                    (98, 3),  //b
+                    (103, 4), //g
+                    (121, 5), //y
+                    (111, 6)  //o
+                ]
+            );
+            input.sort_by_key(| chr | distances.get(chr));
+        }
 
         let mut position: usize = 0; // originally 0, we always start from red (roygbv)
         let mut distance: i128 = 0;
@@ -47,9 +60,15 @@ impl HasSolutions for Daytwo {
 
         return distance;
     }
+}
+
+impl HasSolutions for Daytwo {
+    fn solution_one(&self, do_sample: bool) -> i128 {
+        self.solve(do_sample, false)
+    }
 
     fn solution_two(&self, do_sample: bool) -> i128 {
-        return -1;
+        self.solve(do_sample, true)
     }
 }
 
