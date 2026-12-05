@@ -14,11 +14,36 @@ impl Daythree {
 
 impl HasSolutions for Daythree {
     fn solution_one(&self, do_sample: bool) -> i128 {
-        todo!()
+        let  input: &String = if do_sample { &self.puzzle.sample } else { &self.puzzle.input };
+        let input_split: Vec<Vec<char>> = input.split("\n")
+            .filter(| linea | !linea.is_empty())
+            .map(| linea | linea.trim().chars().collect() )
+            .collect();
+
+        let length: usize = input_split[0].len();
+        let size: usize = input_split.len();
+
+        let mut square_counter : i128 = 0;
+        for j in 0 .. size { // Linea
+            for i in 0..length { // char
+                if input_split[j][i] == '#' {
+                    let height = size - j;
+                    for x in i + 1 .. length {
+                        if input_split[j][x] == '#' {
+                            let side_length = x - i;
+                            if side_length < height && input_split[j+side_length][x] == '#' && input_split[j+side_length][i] == '#' {
+                                square_counter += 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        square_counter
     }
 
     fn solution_two(&self, do_sample: bool) -> i128 {
-        todo!()
+        return 0;
     }
 }
 
