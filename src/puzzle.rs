@@ -1,10 +1,12 @@
 pub mod dayone;
 pub mod daytwo;
+pub mod daythree;
 
 use std::io::Write;
 
 pub use dayone::Dayone;
 pub use daytwo::Daytwo;
+pub use daythree::Daythree;
 
 pub struct Puzzle {
 	pub url : String,
