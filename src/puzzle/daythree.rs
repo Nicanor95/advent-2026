@@ -78,7 +78,7 @@ mod tests {
 
     #[test]
     fn solve_five_squares() {
-        static FIVE: &str = ".##..\n.##.#\n.....\n#.##.\n..##.";
+        static FIVE: &str = "#.#.#\n.....\n#.#.#\n.....\n#.#.#";
 
         let day: Daythree = new_day_three(FIVE);
         assert_eq!(day.solution_one(true), 5);
