@@ -55,9 +55,9 @@ impl HasMenu for Daythree {
 
 #[cfg(test)]
 mod tests {
-    use std::slice::ArrayWindows;
+
     use crate::puzzle::Daythree;
-    use super::{HasMenu, HasSolutions, Puzzle};
+    use super::{HasSolutions, Puzzle};
 
     fn new_day_three(sample: &str) -> Daythree {
         Daythree {
